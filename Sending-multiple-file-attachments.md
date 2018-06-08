@@ -20,3 +20,19 @@ Example:
 ```
 
 You may also use regular File, but using `Tempfile` is another undocumented option. In order to use regular file set first `add_attachment` argument to the system file path.
+======
+
+There is a solution using hashes
+
+```
+    data[:attachment]=[]
+    data[:attachment] << File.new("path/to/file.ext")
+    data[:attachment] << File.new("path/to/another_file.ext")
+```
+It also works with inline attachments
+
+```
+    data[:inline]=[]
+    data[:inline] << File.new("path/to/file.ext")
+    data[:attachment] << File.new("path/to/another_file.ext")
+```
